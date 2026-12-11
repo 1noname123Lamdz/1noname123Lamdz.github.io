@@ -1,1 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tra cứu thuật ngữ</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            max-width: 680px;
+            margin: 40px auto;
+            padding: 0 16px;
+            line-height: 1.6;
+            color: #111;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 24px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+        dt {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-top: 16px;
+        }
+        dd {
+            margin-left: 0;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #eee;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
 
+    <h1>Thuật ngữ</h1>
+    <input type="search" id="search" placeholder="Tìm kiếm..." autofocus>
+
+    <dl id="list"></dl>
+
+    <script>
+        const terms = [
+            { term: "API", def: "Giao diện lập trình ứng dụng, giúp các phần mềm giao tiếp với nhau." },
+            { term: "ROI", def: "Tỷ suất hoàn vốn — tỷ lệ lợi nhuận thu được so với chi phí đầu tư." },
+            { term: "Wireframe", def: "Bản phác thảo khung xương bố cục của một trang web hoặc ứng dụng." },
+            { term: "SEO", def: "Tối ưu hóa công cụ tìm kiếm để cải thiện thứ hạng website trên Google." },
+            { term: "MVP", def: "Sản phẩm khả dụng tối thiểu với các tính năng cốt lõi để ra mắt sớm." },
+            { term: "UX", def: "Trải nghiệm và cảm nhận tổng thể của người dùng khi sử dụng sản phẩm." }
+        ];
+
+        const list = document.getElementById('list');
+        const search = document.getElementById('search');
+
+        function render(filter = '') {
+            const q = filter.toLowerCase();
+            list.innerHTML = terms
+                .filter(t => t.term.toLowerCase().includes(q) || t.def.toLowerCase().includes(q))
+                .map(t => `<dt>${t.term}</dt><dd>${t.def}</dd>`)
+                .join('') || '<p>Không tìm thấy kết quả.</p>';
+        }
+
+        search.addEventListener('input', e => render(e.target.value));
+        render();
+    </script>
+
+</body>
+</html>
