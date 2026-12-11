@@ -14,8 +14,8 @@ function handleSearchable(str) {
 function render(filter = '') {
     const q = handleSearchable(filter);
     list.innerHTML = TERMS
-        .filter(t => handleSearchable(t.term).includes(q))
-        .map(t => `<dt>${t.term}</dt><dd>${t.vdef}</dd><dd>${t.edef}</dd>`)
+        .filter(t => handleSearchable(t.sterm).includes(q))
+        .map(t => `<a href="term.html?subpage=${t.subpage}"><dt>${t.sterm}</dt><dd>${t.vdef}</dd><dd>${t.edef}</dd></a>`)
         .join('') || '<p>Không tìm thấy kết quả.</p>';
 }
 
