@@ -42,21 +42,6 @@
     <dl id="list"></dl>
 
     <script src="terms.js"></script>
-    <script>
-        const list = document.getElementById('list');
-        const search = document.getElementById('search');
-
-        function render(filter = '') {
-            const q = filter.toLowerCase();
-            list.innerHTML = TERMS
-                .filter(t => t.term.toLowerCase().includes(q) || t.def.toLowerCase().includes(q))
-                .map(t => `<dt>${t.term}</dt><dd>${t.def}</dd>`)
-                .join('') || '<p>Không tìm thấy kết quả.</p>';
-        }
-
-        search.addEventListener('input', e => render(e.target.value));
-        render();
-    </script>
-
+    <script src="main.js"></script>
 </body>
 </html>
