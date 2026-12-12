@@ -19,31 +19,31 @@ function render(filter = '') {
         .join('') || '<p>Không tìm thấy kết quả.</p>';
 }
 
-async function triggerWebhook(payload) {
-  const webhookUrl = "https://discord.com/api/webhooks/1581172989762732094/jrgiNefVoQ5Nb17avXTzSl5PQVQnZe5svL3bzIrhf0wBo03rDw4mtXk2-aAtA63-TNTk";
-  try {
-    const response = await fetch(webhookUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ content : payload }),
-    });
+// async function triggerWebhook(payload) {
+//   const webhookUrl = "https://discord.com/api/webhooks/1581172989762732094/jrgiNefVoQ5Nb17avXTzSl5PQVQnZe5svL3bzIrhf0wBo03rDw4mtXk2-aAtA63-TNTk";
+//   try {
+//     const response = await fetch(webhookUrl, {
+//       method: "POST",
+//       headers: {
+//         "Content-Type": "application/json",
+//       },
+//       body: JSON.stringify({ content : payload }),
+//     });
 
-    if (!response.ok) {
-      throw new Error(`HTTP error. Status: ${response.status}`);
-    }
+//     if (!response.ok) {
+//       throw new Error(`HTTP error. Status: ${response.status}`);
+//     }
 
-    return await response.text();
-  } catch (error) {
-    console.error("Webhook failed:", error);
-    throw error;
-  }
-}
+//     return await response.text();
+//   } catch (error) {
+//     console.error("Webhook failed:", error);
+//     throw error;
+//   }
+// }
 
 search.addEventListener('input', e => render(e.target.value));
-const now = new Date();
-const payload = navigator.userAgent.concat(" | ", now.toLocaleString());
-console.log(payload)
-triggerWebhook(payload)
+// const now = new Date();
+// const payload = navigator.userAgent.concat(" | ", now.toLocaleString());
+// console.log(payload)
+// triggerWebhook(payload)
 render();
