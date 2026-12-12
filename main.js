@@ -20,7 +20,7 @@ function render(filter = '') {
 }
 
 // async function triggerWebhook(payload) {
-//   const webhookUrl = "https://discord.com/api/webhooks/1581172989762732094/jrgiNefVoQ5Nb17avXTzSl5PQVQnZe5svL3bzIrhf0wBo03rDw4mtXk2-aAtA63-TNTk";
+//   const webhookUrl = "WEBHOOK_URL";
 //   try {
 //     const response = await fetch(webhookUrl, {
 //       method: "POST",
